@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { HeaderNav } from "@/components/layout/HeaderNav";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { LogoMark } from "@/components/ui/LogoMark";
 
 export function Header() {
   return (
@@ -10,34 +12,37 @@ export function Header() {
         flex items-center justify-between gap-6
         h-16 mx-(--gutter)
         border-b border-strong
-        bg-bg/86 backdrop-blur-[10px]
+        bg-bg shadow-[0_0_0_100vmax_var(--color-bg)] [clip-path:inset(0_-100vmax)]
         font-medium tracking-tight text-strong
       "
     >
-      <Link href="/" className="font-semibold">
-        © {SITE.name}
+      <Link
+        href="/"
+        aria-label={`${SITE.name} Desenvolvedor Full Stack, início`}
+        className="flex shrink-0 items-center gap-3 min-[400px]:gap-4 text-strong"
+      >
+        <LogoMark className="h-6 min-[400px]:h-7 w-auto" />
+        <span aria-hidden="true" className="h-7 w-px bg-strong/40 max-[399px]:hidden max-[1023px]:min-[768px]:hidden" />
+        <span className="flex flex-col max-[1023px]:min-[768px]:hidden" aria-hidden="true">
+          <span className="whitespace-nowrap text-[0.9375rem] min-[400px]:text-[1.0625rem] leading-none tracking-[-0.02em] uppercase">
+            <span className="font-light">Vinicius</span> <span className="font-bold">Arruda</span>
+          </span>
+          <span className="mt-1.5 hidden min-[1100px]:block whitespace-nowrap text-[0.625rem] font-medium uppercase leading-none tracking-[0.38em] text-body">
+            Desenvolvedor Full Stack
+          </span>
+        </span>
       </Link>
 
       <nav
         className="hidden md:flex flex-1 justify-around max-w-160"
         aria-label="Navegação principal"
       >
-        {NAV_LINKS.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="
-              relative py-1
-              after:absolute after:inset-x-0 after:bottom-0
-              after:h-px after:bg-strong
-              after:scale-x-0 after:origin-left
-              after:transition-transform after:duration-400 after:ease-out-expo
-              hover:after:scale-x-100
-            "
-          >
-            {link.href === "/#sobre" ? "Sobre mim" : link.label}
-          </Link>
-        ))}
+        <HeaderNav
+          items={[{ label: "Início", href: "/" }, ...NAV_LINKS].map((link) => ({
+            label: link.href === "/#sobre" ? "Sobre mim" : link.label,
+            href: link.href,
+          }))}
+        />
       </nav>
 
       <a
@@ -47,9 +52,9 @@ export function Header() {
         aria-label={SITE.whatsapp.label}
         className="
           inline-flex items-center gap-2 h-10 px-4.5 rounded-full
-          bg-strong text-bg text-[0.8125rem] font-semibold tracking-[0.01em] whitespace-nowrap
+          bg-(--color-highlight) text-strong text-[0.8125rem] font-semibold tracking-[0.01em] whitespace-nowrap
           transition-[transform,background-color] duration-300 ease-out-expo
-          hover:bg-body active:scale-[0.97]
+          hover:bg-[color-mix(in_srgb,var(--color-highlight),black_14%)] active:scale-[0.97]
           max-[560px]:w-10 max-[560px]:px-0 max-[560px]:justify-center
         "
       >
