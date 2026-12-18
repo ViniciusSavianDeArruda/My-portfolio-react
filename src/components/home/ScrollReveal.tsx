@@ -54,14 +54,18 @@ export function ScrollReveal() {
       className="bg-strong mx-0 px-(--gutter) pt-[clamp(56px,8vw,112px)] pb-[clamp(96px,14vw,200px)]"
     >
       <div className="mx-auto w-full max-w-[1160px]">
-        <motion.p
-          ref={ref}
-          // revealGate: o texto só entra depois que as lâminas da transição terminam (ver BlindsTransition).
-          style={{ opacity: revealGate, "--b": band } as MotionStyle}
-          className="scroll-gate scroll-gradient m-0 text-left text-[clamp(2rem,1rem+4.2vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.04em]"
-        >
-          {TEXT}
-        </motion.p>
+        {/* revealGate: o texto só entra depois que as lâminas da transição terminam (ver BlindsTransition).
+            A opacidade fica num envoltório: no Safari do iPhone, animar opacity no mesmo elemento de um
+            background-clip: text pode fazer o texto (e a área em volta) sumir. */}
+        <motion.div style={{ opacity: revealGate }} className="scroll-gate">
+          <motion.p
+            ref={ref}
+            style={{ "--b": band } as MotionStyle}
+            className="scroll-gradient m-0 text-left text-[clamp(2rem,1rem+4.2vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.04em]"
+          >
+            {TEXT}
+          </motion.p>
+        </motion.div>
       </div>
     </section>
   );

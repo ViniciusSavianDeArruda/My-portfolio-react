@@ -440,11 +440,13 @@ html[data-intro="play"] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* O Safari do iPhone só recorta o fundo pelo texto de forma confiável com este prefixo. */
+  -webkit-text-fill-color: transparent;
 }
 
 /* ScrollReveal com prefers-reduced-motion: texto todo branco e estático, sem gradiente. */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-gradient { background: none !important; color: var(--color-bg) !important; }
+  .scroll-gradient { background: none !important; color: var(--color-bg) !important; -webkit-text-fill-color: var(--color-bg) !important; }
   .scroll-gate { opacity: 1 !important; }
 }
 
