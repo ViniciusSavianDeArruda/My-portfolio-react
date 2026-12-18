@@ -1,114 +1,120 @@
 "use client";
 
-import { useReveal } from "@/hooks/useReveal";
+import { useOnceInView } from "@/hooks/useOnceInView";
+import { Fragment, useRef, type CSSProperties } from "react";
+
 import { SITE, waLink } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { Mono } from "@/components/ui/Mono";
 
-const FACTS = [
-  { label: "Formação", value: "Sistemas de Informação · UFN" },
-  { label: "Local", value: SITE.location },
+// "Sobre mim", montado como uma ficha: cada parágrafo ganha um título na margem (uma frase, não um rótulo) e o
+// primeiro vira o texto de abertura. O que está entre **duas estrelas** ganha o marcador laranja, que se desenha na entrada.
+// Para mudar o texto, edite a lista abaixo. A entrada é CSS (.ab-*, em globals.css), disparada uma vez
+// quando o título aparece na tela.
+
+const ENTRIES = [
+  {
+    label: "Quem eu sou.",
+    text: "Sou estudante de **Sistemas de Informação** na Universidade Franciscana (UFN), em Santa Maria, RS, e desenvolvedor Full Stack com **foco em back-end**. Construo aplicações que vão para produção, de ponta a ponta: API, banco de dados, interface e deploy.",
+  },
+  {
+    label: "No que eu foco.",
+    text: "Back-end e **APIs REST** com Node.js, TypeScript e Python (FastAPI), com PostgreSQL e Docker. Também desenvolvo as interfaces com React e Tailwind CSS, o que me ajuda a entender o produto completo. Agora estou aprofundando testes automatizados e CI/CD.",
+  },
+  {
+    label: "Como eu trabalho.",
+    text: "Gosto de **código organizado**: arquitetura e organização de código, responsabilidades separadas e uma estrutura que facilite a manutenção. Também gosto de resolver problemas de verdade, como investigar um erro que só acontece em produção ou melhorar o tempo de resposta de uma funcionalidade.",
+  },
+  {
+    label: "Por que eu construo.",
+    text: "**Projetos próprios** são a forma como mais aprendo. O Facilita OAB nasceu de um problema real e hoje está no ar — e foi construindo ele que aprendi o que a sala de aula não ensina, principalmente sobre deploy, autenticação e usuários de verdade. Quero entender não só como fazer, mas por que cada escolha faz sentido.",
+  },
 ] as const;
 
+const FIRST_NAME = SITE.name.split(" ")[0];
+const FACT =
+  "Disponível para projetos e oportunidades técnicas em Santa Maria/RS ou remoto. Vamos conversar sobre como posso ajudar a construir sua próxima solução.";
+
+// "texto **destaque** texto" → texto <mark>destaque</mark> texto
+function withMarks(text: string) {
+  return text.split("**").map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="ab-mark">
+        {part}
+      </mark>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
 export function Intro() {
-  const sectionRef = useReveal();
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Dispara quando o topo da seção (o título) acaba de entrar na tela.
+  useOnceInView(ref, () => ref.current?.classList.add("in"));
 
   return (
     <section
-      ref={sectionRef}
       id="sobre"
-      className="
-        grid grid-cols-12 gap-x-6 gap-y-14
-        mx-(--gutter)
-        py-[clamp(72px,10vw,140px)] pb-[clamp(64px,8vw,112px)]
-      "
+      className="mx-(--gutter) py-[clamp(72px,10vw,140px)] pb-[clamp(64px,8vw,112px)]"
       aria-label="Sobre"
     >
-      {/* Label */}
-      <div
-        className="col-span-full min-[900px]:col-[1/4] flex items-center gap-3 min-[900px]:self-start min-[900px]:pt-2"
-        data-reveal
-      >
-        <Mono>Sobre mim</Mono>
-      </div>
-
-      {/* Conteúdo */}
-      <div className="col-span-full min-[900px]:col-[4/-1]" id="contato" data-reveal>
-        <h2 className="max-w-[19ch] min-[720px]:max-w-[22ch] min-[1024px]:max-w-[22ch] text-[clamp(2rem,1.2rem+3vw,3.75rem)] min-[1024px]:text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] font-light tracking-[-0.04em] leading-[1.08] text-strong text-balance">
-          Gosto de entender o problema antes de desenhar{" "}
-          <span className="text-accent">o que faz sentido.</span>
+      <div ref={ref} className="ab max-w-[1160px] mx-auto">
+        <p className="mb-4 text-[clamp(1.125rem,1rem+0.7vw,1.625rem)] font-light tracking-[-0.02em] text-muted">
+          Oi, eu sou o {FIRST_NAME}.
+        </p>
+        <h2 className="max-w-[19ch] min-[720px]:max-w-[22ch] text-[clamp(2rem,1.2rem+3vw,3.75rem)] font-light tracking-[-0.04em] leading-[1.08] text-strong text-balance">
+          <span className="ab-mk ab-mk--head">
+            <span className="ab-hd">
+              Gosto de entender o problema antes de desenhar <span className="text-accent">o que faz sentido.</span>
+            </span>
+          </span>
         </h2>
 
-        <div
-          className="
-            grid grid-cols-1 gap-x-8 gap-y-3 mt-4.5
-            min-[720px]:grid-cols-2 min-[720px]:gap-x-8 min-[720px]:gap-y-5 min-[720px]:mt-6
-            min-[1024px]:grid-flow-col min-[1024px]:grid-rows-2 min-[1024px]:gap-x-12 min-[1024px]:gap-y-5 min-[1024px]:mt-7
-          "
-        >
-          <p className="max-w-[60ch] text-[1rem] min-[1024px]:text-lg leading-[1.65] min-[1024px]:leading-[1.6] text-body">
-            Sou estudante de Sistemas de Informação na Universidade
-            Franciscana (UFN), em Santa Maria, RS. Tenho interesse em
-            desenvolvimento de software, design de interfaces e experiência
-            do usuário, buscando unir diferentes áreas para criar produtos
-            melhores.
-          </p>
-          <p className="max-w-[60ch] text-[1rem] min-[1024px]:text-[1.0625rem] leading-[1.65] min-[1024px]:leading-[1.6] text-body">
-            Meu foco está no desenvolvimento Full Stack e na experiência do
-            usuário. Gosto de trabalhar tanto na interface com a qual as
-            pessoas interagem quanto na lógica e na estrutura que fazem um
-            sistema funcionar.
-          </p>
-          <p className="max-w-[60ch] text-[1rem] min-[1024px]:text-[1.0625rem] leading-[1.65] min-[1024px]:leading-[1.6] text-body">
-            Nos meus projetos, procuro equilibrar qualidade visual,
-            usabilidade e organização do código. Acredito que um bom sistema
-            vai além de funcionar: ele precisa resolver um problema real, ser
-            intuitivo para quem utiliza e ter uma estrutura que facilite sua
-            evolução e manutenção.
-          </p>
-          <p className="max-w-[60ch] text-[1rem] min-[1024px]:text-[1.0625rem] leading-[1.65] min-[1024px]:leading-[1.6] text-body">
-            Desenvolver projetos próprios é uma forma de transformar ideias em
-            soluções práticas, experimentar tecnologias e aprofundar meus
-            conhecimentos. Busco evoluir continuamente, entendendo não apenas
-            como desenvolver uma solução, mas também por que determinadas
-            escolhas fazem sentido para o produto e para seus usuários.
-          </p>
-        </div>
-
-        <dl
-          className="
-            grid grid-cols-1 gap-x-8 gap-y-4 mt-4.5 pt-4 border-t border-border
-            min-[720px]:grid-cols-2 min-[720px]:gap-x-8 min-[720px]:mt-4.5
-            min-[1024px]:grid-cols-3 min-[1024px]:gap-x-8 min-[1024px]:mt-7 min-[1024px]:pt-4
-          "
-        >
-          {FACTS.map((fact) => (
-            <div key={fact.label} className="min-w-0">
-              <dt className="mb-1.25 font-mono text-[0.625rem] tracking-widest uppercase text-muted">
-                {fact.label}
-              </dt>
-              <dd className="text-[0.8125rem] min-[1024px]:text-[0.875rem] leading-normal text-strong">
-                {fact.value}
-              </dd>
-            </div>
+        <ol className="ab-rows mt-[clamp(32px,4.4vw,64px)] m-0 list-none p-0">
+          {ENTRIES.map((entry, i) => (
+            <li key={entry.label} style={{ "--k": i } as CSSProperties}>
+              <span className="ab-lab">
+                <span className="ab-idx">{i + 1}</span>
+                {entry.label}
+              </span>
+              <p
+                className={
+                  i === 0
+                    ? "ab-p max-w-[52ch] text-[clamp(1.25rem,1rem+0.9vw,1.75rem)] leading-[1.4] tracking-[-0.02em] text-strong"
+                    : "ab-p max-w-[62ch] text-[1rem] min-[1024px]:text-[1.0625rem] leading-[1.7] text-body"
+                }
+              >
+                {withMarks(entry.text)}
+              </p>
+            </li>
           ))}
-        </dl>
 
-        <a
-          href={waLink("Olá, Vinicius! Vi seu portfólio e gostaria de conversar.")}
-          target="_blank"
-          rel="noopener"
-          aria-label="Entrar em contato pelo WhatsApp"
-          className="
-            inline-flex items-center gap-2.5 mt-5 min-[1024px]:mt-7 h-10 px-6 rounded-full
-            bg-strong text-bg text-sm font-medium
-            transition-[transform,background-color] duration-300 ease-out-expo
-            hover:bg-body active:scale-[0.98]
-          "
-        >
-          <WhatsAppIcon className="size-4.25" />
-          Vamos conversar
-        </a>
+          <li style={{ "--k": ENTRIES.length } as CSSProperties}>
+            <span className="ab-lab">
+              <span className="ab-idx">{ENTRIES.length + 1}</span>
+              Se quiser conversar.
+            </span>
+            <div className="ab-p flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+              <p className="m-0 max-w-[40ch] text-[1.0625rem] font-medium leading-snug tracking-[-0.01em] text-strong">{FACT}</p>
+              <a
+                href={waLink("Olá, Vinicius! Vi seu portfólio e gostaria de conversar.")}
+                target="_blank"
+                rel="noopener"
+                aria-label="Entrar em contato pelo WhatsApp"
+                className="
+                  group inline-flex h-11 items-center gap-2.5 rounded-full bg-(--color-highlight) px-6
+                  text-sm font-semibold text-strong
+                  transition-[transform,background-color] duration-300 ease-out-expo
+                  hover:bg-[color-mix(in_srgb,var(--color-highlight),black_14%)] active:scale-[0.98]
+                "
+              >
+                <WhatsAppIcon className="size-4.25 transition-transform duration-300 ease-out-expo group-hover:scale-110" />
+                Vamos conversar
+              </a>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
   );
