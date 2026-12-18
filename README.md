@@ -1,374 +1,85 @@
-# Meu Portfólio Pessoal
+# Portfólio — Vinicius Arruda
 
-Portfólio pessoal desenvolvido com **React**, **TypeScript**, **Tailwind CSS** e **Vite**, com foco em apresentação profissional, experiência do usuário, responsividade e uma identidade visual editorial em tons escuros com acentos em azul cobalto.
+Portfólio pessoal de Vinicius Arruda, estudante de Sistemas de Informação e desenvolvedor Full Stack em Santa Maria, RS. Uma página só, em português, que apresenta projetos, serviços e o processo de trabalho, com foco em animação ligada à rolagem e acessibilidade.
 
-O projeto apresenta minha experiência, tecnologias, projetos e formas de contato em uma interface moderna, responsiva e com animações sutis.
+## Destaques
 
-## Demonstração
+- **Animações presas ao scroll**: transições entre seções (cortina que sobe), nome da Hero que se abre ao rolar e a seção "Processo" com cards que correm na horizontal enquanto a página rola na vertical.
+- **Ficha de projeto em modal**: cresce a partir da linha clicada, tem galeria com setas, teclado e bolinhas, abre por link direto (`/#slug`) e fecha com `Esc` ou voltar do navegador.
+- **Rolagem suave** com Lenis, sem mexer no scroll nativo do toque.
+- **Acessibilidade**: respeita `prefers-reduced-motion` (animações viram corte direto ou só fade), navegação por teclado, foco gerenciado no modal e alvos de toque com pelo menos 44 px.
+- **Responsivo** de 320 px a telas largas, testado a 390 e 1440 px.
 
-- **Site:** [viniciusarruda.dev](https://viniciusarruda.dev/)
-- **GitHub:** [ViniciusSavianDeArruda](https://github.com/ViniciusSavianDeArruda)
-- **LinkedIn:** [arrudavinicius](https://linkedin.com/in/arrudavinicius)
+## Stack
 
----
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router) + React 19 |
+| Linguagem | TypeScript |
+| Estilo | Tailwind CSS v4 + CSS próprio em `globals.css` |
+| Animação | [Motion](https://motion.dev) e CSS (`clip-path`, `transform`, `opacity`) |
+| Scroll | [Lenis](https://lenis.darkroom.engineering) |
+| Ícones | react-icons |
+| Fonte | Inter Tight (via `next/font`) |
 
-## Tecnologias
-
-- **React 18**
-- **TypeScript**
-- **Tailwind CSS v3**
-- **Vite**
-- **Motion / motion/react**
-- **ESLint**
-- **Prettier**
-- **Simple Icons**
-- **Google Fonts**
-  - Manrope
-  - Share Tech Mono
-
----
-
-## Estrutura do Projeto
+## Estrutura
 
 ```text
-My-portfolio-react/
-├── public/
-│   ├── images/
-│   │   ├── profile/
-│   │   │   └── about-eu.jpeg
-│   │   └── projects/
-│   │       ├── facilita-oab.png
-│   │       ├── fitnnes-ai.png
-│   │       └── museu-treze-de-maio.png
-│   ├── robots.txt
-│   └── sitemap.xml
-│
-├── src/
-│   ├── components/
-│   │   ├── hero/
-│   │   │   ├── GeometricBackground.tsx
-│   │   │   └── TechMarquee.tsx
-│   │   │
-│   │   ├── layout/
-│   │   │   ├── Footer.tsx
-│   │   │   └── Navbar.tsx
-│   │   │
-│   │   ├── motion/
-│   │   │   └── stagger-reveal.tsx
-│   │   │
-│   │   ├── projects/
-│   │   │   ├── ProjectDetailsDialog.tsx
-│   │   │   └── ProjectShowcase.tsx
-│   │   │
-│   │   ├── sections/
-│   │   │   ├── About.tsx
-│   │   │   ├── Contact.tsx
-│   │   │   ├── Hero.tsx
-│   │   │   ├── Projects.tsx
-│   │   │   └── Skills.tsx
-│   │   │
-│   │   └── ui/
-│   │       ├── BackToTop.tsx
-│   │       └── icons.tsx
-│   │
-│   ├── data/
-│   │   └── index.ts
-│   │
-│   ├── hooks/
-│   │   └── useActiveSection.ts
-│   │
-│   ├── types/
-│   │   └── index.ts
-│   │
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-│
-├── .github/
-├── eslint.config.js
-├── index.html
-├── package.json
-├── pnpm-lock.yaml
-├── postcss.config.js
-├── tailwind.config.ts
-├── tsconfig.json
-└── vite.config.ts
+src/
+├── app/                  # Layout, página única, ícones e globals.css
+├── components/
+│   ├── home/             # Seções da página: Hero, Projects, Services, Process…
+│   ├── layout/           # Cabeçalho, rodapé, entrada animada e rolagem suave
+│   └── ui/               # Ícones e peças reutilizáveis
+├── hooks/                # useClock, useIntroReady
+└── lib/                  # constants.ts (contato, navegação, serviços), projects.ts (projetos), fontes e helpers
+
+public/images/            # Foto da Hero e imagens dos projetos (WebP)
+scripts/                  # optimize-images.mjs: converte prints para WebP
 ```
 
-### Organização
+A página é montada em `src/app/page.tsx`, na ordem: Hero → ScrollReveal → Projetos → Sobre → Serviços → Processo → rodapé, com `BlindsTransition` entre as seções.
 
-A estrutura foi dividida por responsabilidade:
+## Rodar localmente
 
-- `components/sections` — principais seções da página.
-- `components/layout` — elementos globais da interface, como Navbar e Footer.
-- `components/hero` — componentes exclusivos da seção Hero.
-- `components/projects` — componentes relacionados à apresentação e aos detalhes dos projetos.
-- `components/motion` — componentes reutilizáveis de animação.
-- `components/ui` — componentes genéricos da interface.
-- `data` — dados reutilizados pelas seções.
-- `hooks` — hooks customizados.
-- `types` — tipos e interfaces TypeScript.
-
-A organização foi mantida propositalmente simples para facilitar a manutenção e a evolução do projeto.
-
----
-
-## Como Rodar Localmente
-
-### Pré-requisitos
-
-- [Node.js 18+](https://nodejs.org/)
-- [pnpm](https://pnpm.io/)
-
-### Instalação
+Requer Node.js 20 ou superior.
 
 ```bash
-git clone https://github.com/ViniciusSavianDeArruda/My-portfolio-react.git
-cd My-portfolio-react
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
-O projeto ficará disponível em:
+Abra [http://localhost:3000](http://localhost:3000).
 
-```text
-http://localhost:5173
-```
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm start` | Serve o build de produção |
+| `npm run lint` | ESLint |
 
----
+Antes de publicar, rode `npm run lint` e `npm run build`. O CI do GitHub faz as duas coisas a cada push e pull request.
 
-## Scripts Disponíveis
+## Como adicionar um projeto
 
-```bash
-pnpm dev      # inicia o servidor de desenvolvimento
-pnpm build    # gera o build de produção
-pnpm preview  # executa localmente o build de produção
-pnpm lint     # executa o ESLint
-pnpm format   # formata o projeto com Prettier
-```
+Os projetos ficam em `PROJECTS`, no arquivo `src/lib/projects.ts`. Cada um é um objeto com `slug`, `title`, `year`, `type`, `description` e `tags`.
 
-O projeto também possui um workflow de CI em `.github/workflows/ci.yml`, responsável por validar o código em pushes e pull requests.
+- Sem o campo `about`, a linha aparece na lista como "Em breve" e não abre a ficha.
+- Com `about`, a linha vira um botão que abre o modal. O primeiro parágrafo é o destaque.
+- Campos opcionais: `url` (site ao vivo), `repo` (GitHub), `stack` (tecnologias por categoria) e `gallery` (fotos).
+- Em `gallery`, `mobilePosition` define qual parte da imagem aparece no celular, onde ela é cortada em 4:3 (ex.: `"50% 0"`).
 
----
+## Imagens dos projetos
 
-## Seções do Portfólio
+Para manter a qualidade e o peso baixo, os prints são convertidos para WebP:
 
-### Hero
+1. Salve os prints em `fotos-projetos/` (pasta ignorada pelo git), com o nome `<slug>--<nome>.png`. Por exemplo, `facilita-oab--painel.png`.
+2. Rode:
 
-Apresentação principal do portfólio, com:
+   ```bash
+   node scripts/optimize-images.mjs --width 2400
+   ```
 
-- nome e especialidade;
-- chamadas para projetos e redes profissionais;
-- background geométrico;
-- marquee de tecnologias;
-- animações de entrada com `motion/react`.
+3. Os arquivos saem em `public/images/projects/<slug>/<nome>.webp`, prontos para o `gallery`.
 
-### Sobre
-
-Seção editorial com:
-
-- apresentação pessoal;
-- foto;
-- informações acadêmicas e profissionais;
-- princípios que orientam o desenvolvimento.
-
-### Stack
-
-Tecnologias utilizadas nos projetos, organizadas por categoria:
-
-- Frontend;
-- Backend;
-- Banco de dados;
-- DevOps e ferramentas.
-
-### Projetos
-
-Os projetos são apresentados em formato visual com screenshots.
-
-Cada projeto pode abrir um modal com:
-
-- descrição detalhada;
-- principais funcionalidades;
-- tecnologias utilizadas;
-- galeria de imagens;
-- link para o GitHub;
-- demonstração, quando disponível.
-
-### Contato
-
-Seção de contato com:
-
-- e-mail;
-- GitHub;
-- LinkedIn;
-- opção para copiar o endereço de e-mail.
-
-### Footer
-
-Encerramento do portfólio com:
-
-- identidade visual;
-- navegação;
-- links sociais;
-- localização;
-- copyright.
-
----
-
-## Como Adicionar Projetos
-
-Os projetos são mantidos em:
-
-```text
-src/data/index.ts
-```
-
-Exemplo simplificado:
-
-```ts
-export const PROJECTS: Project[] = [
-  {
-    id: "01",
-    name: "Nome do Projeto",
-    shortDesc: "Descrição curta do projeto.",
-    fullDesc: "Descrição completa do projeto.",
-    tech: ["React", "TypeScript", "Node.js"],
-    type: "Aplicação Web",
-    github: "https://github.com/usuario/projeto",
-    demo: "https://projeto.com",
-    images: ["/images/projects/projeto.png"],
-  },
-];
-```
-
-Os screenshots devem ser adicionados em:
-
-```text
-public/images/projects/
-```
-
----
-
-## Contato e Dados Centralizados
-
-Os principais links de contato são centralizados em:
-
-```text
-src/data/index.ts
-```
-
-Essa abordagem evita a duplicação de URLs entre a Navbar, a seção Contact e o Footer.
-
----
-
-## Identidade Visual
-
-O portfólio utiliza uma estética **dark editorial** e técnica.
-
-| Elemento | Valor |
-| --- | --- |
-| Fundo principal | `#07080B` |
-| Surface secundária | `#0A0D14` |
-| Texto principal | `#F4F6FB` |
-| Texto secundário | `#9096A3` |
-| Accent | `#5B7CFF` |
-| Accent hover | `#7691FF` |
-| Fonte principal | Manrope |
-| Fonte técnica | Share Tech Mono |
-
-A fonte mono é utilizada apenas em labels e pequenos metadados.
-
----
-
-## Animações
-
-As animações utilizam `motion/react`.
-
-O projeto prioriza:
-
-- reveals sutis;
-- stagger curto;
-- microinterações;
-- transições rápidas;
-- suporte a `prefers-reduced-motion`.
-
-Não são utilizadas animações contínuas ou efeitos excessivos.
-
----
-
-## Responsividade
-
-O layout foi desenvolvido com foco em desktop e mobile.
-
-Principais comportamentos:
-
-- Navbar adaptada a diferentes tamanhos de tela;
-- grids de projetos responsivos;
-- tipografia fluida;
-- modal de projetos adaptado para dispositivos móveis;
-- Footer reorganizado em telas menores;
-- áreas de interação adequadas para toque.
-
----
-
-## Acessibilidade
-
-O projeto inclui:
-
-- `focus-visible`;
-- navegação por teclado;
-- labels acessíveis;
-- suporte a `prefers-reduced-motion`;
-- contraste adequado;
-- targets clicáveis confortáveis;
-- modal com comportamento acessível.
-
----
-
-## Deploy
-
-O projeto está publicado em:
-
-[viniciusarruda.dev](https://viniciusarruda.dev/)
-
-Também pode ser publicado facilmente em serviços compatíveis com Vite, como:
-
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-
-### Build de Produção
-
-```bash
-pnpm build
-```
-
-O resultado será gerado na pasta:
-
-```text
-dist/
-```
-
----
-
-## CI
-
-O workflow localizado em:
-
-```text
-.github/workflows/ci.yml
-```
-
-executa validações automáticas para ajudar a manter a qualidade do projeto em pushes e pull requests.
-
----
-
-## Licença
-
-Este projeto é de uso pessoal e pode ser utilizado como referência para estudos e desenvolvimento de portfólios próprios.
-
----
-
-Desenvolvido por **Vinicius Arruda**.
-
-- [GitHub](https://github.com/ViniciusSavianDeArruda)
-- [LinkedIn](https://linkedin.com/in/arrudavinicius)
+Dica: capture a 2x (DevTools com DPR 2) para a imagem ficar nítida em telas de alta densidade.
