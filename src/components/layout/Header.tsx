@@ -12,7 +12,8 @@ export function Header() {
         flex items-center justify-between gap-6
         h-16 mx-(--gutter)
         border-b border-strong
-        bg-bg shadow-[0_0_0_100vmax_var(--color-bg)] [clip-path:inset(0_-100vmax)]
+        bg-bg
+        before:absolute before:inset-y-0 before:-left-(--gutter) before:-right-(--gutter) before:-z-10 before:bg-bg before:content-['']
         font-medium tracking-tight text-strong
       "
     >
